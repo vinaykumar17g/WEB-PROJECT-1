@@ -1,714 +1,1259 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Divya Marble Murti Arts | Handmade Marble Statues & God Idols Online</title>
-    <!-- Tailwind CSS -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Divya Marble Murti Arts | Handmade Marble Statues & God Idols Online
+    </title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        serif: ['Cinzel', 'serif'],
-                    },
-                    colors: {
-                        maroon: {
-                            700: '#7f1d1d',
-                            800: '#6b1414',
-                            900: '#4a0d0d',
-                        },
-                        gold: {
-                            300: '#fde047',
-                            400: '#facc15',
-                            500: '#d4af37',
-                            600: '#b59226',
-                        },
-                        cream: '#faf8f5'
-                    }
-                }
-            }
-        }
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+              serif: ["Cinzel", "serif"],
+            },
+            colors: {
+              maroon: { 700: "#7f1d1d", 800: "#6b1414", 900: "#4a0d0d" },
+              gold: {
+                300: "#fde047",
+                400: "#facc15",
+                500: "#d4af37",
+                600: "#b59226",
+              },
+              cream: "#faf8f5",
+            },
+          },
+        },
+      };
     </script>
-</head>
-<body class="bg-cream text-stone-800 font-sans antialiased selection:bg-maroon-800 selection:text-white">
-
-    <!-- Top Contact & Trust Bar -->
-    <div class="bg-maroon-900 text-amber-100 text-xs py-2 px-4 border-b border-gold-500/30">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1">
-            <p><i class="fas fa-om text-gold-500 mr-1.5"></i> Crafting Divine Excellence Through Authentic Makrana Marble Since 2001</p>
-            <div class="flex items-center space-x-4">
-                <a href="tel:+919829012345" class="hover:text-gold-400 transition-colors"><i class="fas fa-phone-alt mr-1 text-gold-500"></i> +91 98290 12345</a>
-                <span class="hidden sm:inline text-amber-500/50">|</span>
-                <span class="hidden sm:inline text-emerald-400 font-medium"><i class="fas fa-circle text-[8px] mr-1"></i> Open Now: 08:00 AM - 10:00 PM</span>
-            </div>
+    <style>
+      .drawer {
+        transition: transform 0.3s ease;
+      }
+      .drawer.closed {
+        transform: translateX(100%);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: all 0.6s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      .heart.on i {
+        color: #dc2626;
+      }
+      .heart.on i:before {
+        font-weight: 900;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+      .faq-a {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .faq.open .faq-a {
+        max-height: 200px;
+      }
+      .faq.open .chev {
+        transform: rotate(180deg);
+      }
+    </style>
+  </head>
+  <body class="bg-cream text-stone-800 font-sans antialiased">
+    <div class="bg-maroon-900 text-amber-100 text-xs py-2 px-4">
+      <div
+        class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1"
+      >
+        <p>
+          <i class="fas fa-om text-gold-500 mr-1.5"></i> Authentic Makrana
+          Marble Since 2001
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="tel:+919829012345" class="hover:text-gold-400"
+            ><i class="fas fa-phone-alt mr-1 text-gold-500"></i> +91 98290
+            12345</a
+          >
+          <span id="open-status" class="hidden sm:inline font-medium"></span>
         </div>
+      </div>
     </div>
 
-    <!-- Main Sticky Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Brand Logo -->
-                <a href="#home" class="flex items-center space-x-3 group">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-maroon-800 to-maroon-900 border border-gold-500 flex items-center justify-center text-gold-400 shadow-md group-hover:scale-105 transition-transform">
-                        <i class="fas fa-gopuram text-xl"></i>
-                    </div>
-                    <div>
-                        <span class="font-serif text-lg sm:text-2xl font-bold text-maroon-900 tracking-wide block leading-none">DIVYA MARBLE</span>
-                        <span class="text-[10px] uppercase tracking-[0.22em] text-gold-600 font-bold">Devi-Devta Murti Arts</span>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex space-x-8 items-center font-medium text-sm">
-                    <a href="#home" class="text-stone-700 hover:text-maroon-800 transition-colors">Home</a>
-                    <a href="#about" class="text-stone-700 hover:text-maroon-800 transition-colors">About</a>
-                    <a href="#popular" class="text-stone-700 hover:text-maroon-800 transition-colors">Shop</a>
-                    <a href="#bestsellers" class="text-stone-700 hover:text-maroon-800 transition-colors">Best Sellers</a>
-                    <a href="#reviews" class="text-stone-700 hover:text-maroon-800 transition-colors">Reviews</a>
-                    <a href="#contact" class="text-stone-700 hover:text-maroon-800 transition-colors">Contact</a>
-                </nav>
-
-                <!-- Call Now CTA & Mobile Toggle -->
-                <div class="flex items-center space-x-3">
-                    <a href="tel:+919829012345" class="hidden sm:inline-flex items-center space-x-2 bg-gradient-to-r from-maroon-800 to-maroon-900 hover:from-maroon-700 hover:to-maroon-800 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md border border-gold-500/40 transition-all">
-                        <i class="fas fa-phone-alt text-gold-400 animate-pulse"></i>
-                        <span>Call Now: +91 98290 12345</span>
-                    </a>
-                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 text-maroon-900 hover:bg-stone-100 rounded-lg" aria-label="Menu">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
+    <header
+      class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20"
+      >
+        <a href="#home" class="flex items-center gap-3">
+          <div
+            class="w-11 h-11 rounded-xl bg-gradient-to-br from-maroon-800 to-maroon-900 border border-gold-500 flex items-center justify-center text-gold-400"
+          >
+            <i class="fas fa-om text-xl"></i>
+          </div>
+          <div>
+            <span
+              class="font-serif text-lg sm:text-2xl font-bold text-maroon-900 block leading-none"
+              >DIVYA MARBLE</span
+            ><span
+              class="text-[10px] uppercase tracking-[0.22em] text-gold-600 font-bold"
+              >Devi-Devta Murti Arts</span
+            >
+          </div>
+        </a>
+        <nav class="hidden md:flex gap-7 font-medium text-sm">
+          <a href="#popular" class="hover:text-maroon-800">Shop</a
+          ><a href="#estimator" class="hover:text-maroon-800">Price Estimator</a
+          ><a href="#reviews" class="hover:text-maroon-800">Reviews</a
+          ><a href="#faq" class="hover:text-maroon-800">FAQ</a
+          ><a href="#contact" class="hover:text-maroon-800">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button
+            onclick="openDrawer('wish')"
+            aria-label="Wishlist"
+            class="relative p-2.5 hover:bg-stone-100 rounded-lg"
+          >
+            <i class="far fa-heart text-lg text-maroon-900"></i
+            ><span
+              id="wish-count"
+              class="absolute -top-0.5 -right-0.5 bg-maroon-800 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center"
+              >0</span
+            >
+          </button>
+          <button
+            onclick="openDrawer('cart')"
+            class="relative inline-flex items-center gap-2 bg-maroon-800 hover:bg-maroon-900 text-white text-sm font-semibold px-4 py-2.5 rounded-full border border-gold-500/40"
+          >
+            <i class="fas fa-clipboard-list text-gold-400"></i
+            ><span class="hidden sm:inline">Enquiry List</span
+            ><span
+              id="cart-count"
+              class="bg-gold-500 text-maroon-900 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center"
+              >0</span
+            >
+          </button>
+          <button
+            onclick="
+              document.getElementById('mobile-menu').classList.toggle('hidden')
+            "
+            class="md:hidden p-2.5"
+            aria-label="Menu"
+          >
+            <i class="fas fa-bars text-xl text-maroon-900"></i>
+          </button>
         </div>
-
-        <!-- Mobile Menu Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 px-4 pt-2 pb-4 space-y-2">
-            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-stone-700 hover:bg-amber-50 font-medium">Home</a>
-            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-stone-700 hover:bg-amber-50 font-medium">About Us</a>
-            <a href="#popular" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-stone-700 hover:bg-amber-50 font-medium">Popular Collection</a>
-            <a href="#bestsellers" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-stone-700 hover:bg-amber-50 font-medium">Best Sellers</a>
-            <a href="#reviews" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-stone-700 hover:bg-amber-50 font-medium">Google Reviews</a>
-            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-stone-700 hover:bg-amber-50 font-medium">Contact</a>
-            <a href="tel:+919829012345" class="block text-center py-2.5 px-4 rounded-xl bg-maroon-800 text-white font-semibold mt-2">
-                <i class="fas fa-phone-alt mr-2 text-gold-400"></i> Call Now
-            </a>
-        </div>
+      </div>
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-white border-t px-4 py-3 space-y-1"
+        onclick="this.classList.add('hidden')"
+      >
+        <a href="#popular" class="block py-2 px-3 rounded-lg hover:bg-amber-50"
+          >Shop</a
+        ><a
+          href="#estimator"
+          class="block py-2 px-3 rounded-lg hover:bg-amber-50"
+          >Price Estimator</a
+        ><a href="#reviews" class="block py-2 px-3 rounded-lg hover:bg-amber-50"
+          >Reviews</a
+        ><a href="#faq" class="block py-2 px-3 rounded-lg hover:bg-amber-50"
+          >FAQ</a
+        ><a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-amber-50"
+          >Contact</a
+        >
+      </div>
     </header>
 
-    <!-- Hero Banner Section -->
-    <section id="home" class="relative bg-maroon-900 text-white overflow-hidden">
-        <!-- Background Image with Dark Gradient Overlay -->
-        <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=1600&q=80" 
-                 onerror="this.src='https://placehold.co/1600x800/4a0d0d/fde047?text=Divine+Marble+Sculptures'"
-                 alt="Divine Marble Sculptures" 
-                 class="w-full h-full object-cover opacity-30">
-            <div class="absolute inset-0 bg-gradient-to-r from-maroon-900 via-maroon-900/90 to-maroon-900/60"></div>
+    <section
+      id="home"
+      class="relative bg-maroon-900 text-white overflow-hidden"
+    >
+      <div class="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=1600&q=80"
+          onerror="this.remove()"
+          alt=""
+          class="w-full h-full object-cover opacity-30"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-maroon-900 via-maroon-900/90 to-maroon-900/60"
+        ></div>
+      </div>
+      <div
+        class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+      >
+        <div class="max-w-2xl space-y-6">
+          <h1
+            class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight"
+          >
+            Divine Marble Sculptures
+          </h1>
+          <p class="text-base sm:text-lg text-amber-100/90 leading-relaxed">
+            Pure Makrana marble, hand-carved by master artisans. Bring timeless
+            devotion and gold-leaf detail into your home temple.
+          </p>
+          <form
+            onsubmit="
+              event.preventDefault();
+              document.getElementById('popular').scrollIntoView();
+            "
+            class="flex bg-white rounded-xl overflow-hidden max-w-md shadow-lg"
+          >
+            <input
+              id="hero-search"
+              oninput="setSearch(this.value)"
+              type="search"
+              placeholder="Search Ganesh, Radha Krishna, Durga…"
+              class="flex-1 px-4 py-3.5 text-stone-800 text-sm focus:outline-none"
+            />
+            <button
+              class="px-5 bg-gold-500 text-maroon-900 font-bold"
+              aria-label="Search"
+            >
+              <i class="fas fa-search"></i>
+            </button>
+          </form>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="#popular"
+              class="px-7 py-3 bg-gold-500 hover:bg-gold-400 text-maroon-900 font-bold rounded-xl"
+              >Explore collection</a
+            >
+            <a
+              href="#estimator"
+              class="px-7 py-3 bg-white/10 hover:bg-white/20 border border-white/30 font-semibold rounded-xl"
+              >Estimate my price</a
+            >
+          </div>
         </div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
-            <div class="max-w-2xl space-y-6">
-                <span class="inline-block px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-500/50 text-gold-300 text-xs sm:text-sm font-semibold tracking-wider uppercase">
-                    Divya Marble Murti Arts
-                </span>
-                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
-                    Divine Marble <span class="text-gold-400">Sculptures</span>
-                </h1>
-                <p class="text-base sm:text-lg text-amber-100/90 leading-relaxed">
-                    Exquisite masterpieces crafted from pure Makrana marble. Bringing timeless devotion, intricate Meenakari gold work, and spiritual serenity into your home temple and sanctum.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 pt-2">
-                    <a href="#popular" class="px-8 py-3.5 bg-gold-500 hover:bg-gold-400 text-maroon-900 font-bold rounded-xl shadow-lg transition-all text-center">
-                        Explore Collection <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
-                    <button onclick="openInquiryModal('Custom Marble Statue Inquiry')" class="px-8 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-xs border border-white/30 text-white font-semibold rounded-xl transition-all text-center">
-                        Custom Size & Design
-                    </button>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- 4-Pillar Feature Strip (Matches reference site) -->
-    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white p-5 rounded-2xl shadow-md border border-stone-200/80 flex items-center space-x-4">
-                <div class="w-12 h-12 rounded-xl bg-amber-50 text-maroon-800 flex items-center justify-center text-xl shrink-0 border border-amber-200">
-                    <i class="fas fa-gem"></i>
-                </div>
-                <div>
-                    <h3 class="font-bold text-stone-900 text-sm">Premium Quality</h3>
-                    <p class="text-xs text-stone-500 mt-0.5">Pure Makrana Marble</p>
-                </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl shadow-md border border-stone-200/80 flex items-center space-x-4">
-                <div class="w-12 h-12 rounded-xl bg-amber-50 text-maroon-800 flex items-center justify-center text-xl shrink-0 border border-amber-200">
-                    <i class="fas fa-hands-praying"></i>
-                </div>
-                <div>
-                    <h3 class="font-bold text-stone-900 text-sm">Divine Craft</h3>
-                    <p class="text-xs text-stone-500 mt-0.5">Expert Hand Carving</p>
-                </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl shadow-md border border-stone-200/80 flex items-center space-x-4">
-                <div class="w-12 h-12 rounded-xl bg-amber-50 text-maroon-800 flex items-center justify-center text-xl shrink-0 border border-amber-200">
-                    <i class="fas fa-globe"></i>
-                </div>
-                <div>
-                    <h3 class="font-bold text-stone-900 text-sm">Safe Shipping</h3>
-                    <p class="text-xs text-stone-500 mt-0.5">Insured Global Delivery</p>
-                </div>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl shadow-md border border-stone-200/80 flex items-center space-x-4">
-                <div class="w-12 h-12 rounded-xl bg-amber-50 text-maroon-800 flex items-center justify-center text-xl shrink-0 border border-amber-200">
-                    <i class="fas fa-ruler-combined"></i>
-                </div>
-                <div>
-                    <h3 class="font-bold text-stone-900 text-sm">Custom Orders</h3>
-                    <p class="text-xs text-stone-500 mt-0.5">Custom Size & Design</p>
-                </div>
-            </div>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+        <div
+          class="bg-white p-5 rounded-2xl shadow-md border border-stone-200 text-center"
+        >
+          <div
+            class="text-2xl sm:text-3xl font-serif font-bold text-maroon-800"
+          >
+            <span data-count="25">0</span>+
+          </div>
+          <p class="text-xs text-stone-500 mt-1">Years of craft</p>
         </div>
+        <div
+          class="bg-white p-5 rounded-2xl shadow-md border border-stone-200 text-center"
+        >
+          <div
+            class="text-2xl sm:text-3xl font-serif font-bold text-maroon-800"
+          >
+            <span data-count="5000">0</span>+
+          </div>
+          <p class="text-xs text-stone-500 mt-1">Murtis delivered</p>
+        </div>
+        <div
+          class="bg-white p-5 rounded-2xl shadow-md border border-stone-200 text-center"
+        >
+          <div
+            class="text-2xl sm:text-3xl font-serif font-bold text-maroon-800"
+          >
+            <span data-count="40">0</span>+
+          </div>
+          <p class="text-xs text-stone-500 mt-1">Countries shipped</p>
+        </div>
+        <div
+          class="bg-white p-5 rounded-2xl shadow-md border border-stone-200 text-center"
+        >
+          <div
+            class="text-2xl sm:text-3xl font-serif font-bold text-maroon-800"
+          >
+            4.9<i class="fas fa-star text-amber-400 text-lg ml-1"></i>
+          </div>
+          <p class="text-xs text-stone-500 mt-1">Google rating</p>
+        </div>
+      </div>
     </section>
 
-    <!-- Popular Collection Section -->
     <section id="popular" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
-            <div class="text-center md:text-left">
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon-900">Popular Collection</h2>
-                <p class="text-stone-600 mt-1 text-sm sm:text-base">Explore our most loved handcrafted spiritual masterpieces</p>
-            </div>
-
-            <!-- Category Filter Pills -->
-            <div class="flex flex-wrap justify-center gap-2">
-                <button onclick="filterPopular('All')" class="pop-filter active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-maroon-800 text-white transition-all">All Deities</button>
-                <button onclick="filterPopular('Devta Murtis')" class="pop-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:border-maroon-800 transition-all">Devta Murtis</button>
-                <button onclick="filterPopular('Devi Murtis')" class="pop-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:border-maroon-800 transition-all">Devi Murtis</button>
-                <button onclick="filterPopular('Yugal & Parivar')" class="pop-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:border-maroon-800 transition-all">Yugal & Parivar</button>
-            </div>
+      <div class="mb-8 text-center md:text-left">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon-900">
+          Our Collection
+        </h2>
+        <p class="text-stone-600 mt-1 text-sm">
+          Tap a murti for details, sizes and a live price estimate.
+        </p>
+      </div>
+      <div
+        class="flex flex-col lg:flex-row gap-3 lg:items-center justify-between mb-6"
+      >
+        <div id="filters" class="flex flex-wrap gap-2"></div>
+        <div class="flex gap-2">
+          <input
+            id="search"
+            oninput="setSearch(this.value)"
+            type="search"
+            placeholder="Search murtis…"
+            class="px-4 py-2 rounded-full border border-stone-300 text-sm w-full sm:w-56 focus:border-maroon-800 focus:outline-none"
+          />
+          <select
+            id="sort"
+            onchange="
+              state.sort = this.value;
+              render();
+            "
+            class="px-3 py-2 rounded-full border border-stone-300 text-sm bg-white"
+          >
+            <option value="pop">Most popular</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="az">Name: A–Z</option>
+          </select>
         </div>
-
-        <!-- Popular Products Grid -->
-        <div id="popular-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Injected via JS -->
-        </div>
+      </div>
+      <p id="result-count" class="text-xs text-stone-500 mb-4"></p>
+      <div
+        id="grid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+      ></div>
+      <div id="empty" class="hidden text-center py-16 text-stone-500">
+        <i class="fas fa-search text-3xl mb-3 text-stone-300"></i>
+        <p>No murti matches your search.</p>
+        <button
+          onclick="resetFilters()"
+          class="mt-3 text-maroon-800 font-semibold underline"
+        >
+          Clear filters
+        </button>
+        <p class="text-sm mt-2">
+          Or
+          <button
+            onclick="openInquiry('Custom murti request')"
+            class="text-maroon-800 font-semibold underline"
+          >
+            ask us to carve it for you</button
+          >.
+        </p>
+      </div>
     </section>
 
-    <!-- Dual Promotional Banners (Matches reference site: New Arrivals & Special Offer) -->
-    <section class="py-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Banner 1: Master Craftsmen / New Arrivals -->
-            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-maroon-900 to-maroon-800 text-white p-8 sm:p-10 flex flex-col justify-between min-h-[240px] shadow-lg group">
-                <div class="relative z-10 space-y-2 max-w-xs">
-                    <span class="text-gold-400 text-xs font-bold uppercase tracking-widest">Master Craftsmen</span>
-                    <h3 class="font-serif text-2xl sm:text-3xl font-bold">New Arrivals: Marble Idols</h3>
-                    <p class="text-amber-100/80 text-sm">Freshly carved Makrana white marble statues directly from our Alwar & Jaipur workshops.</p>
-                </div>
-                <div class="relative z-10 pt-6">
-                    <a href="tel:+919829012345" class="inline-flex items-center space-x-2 bg-gold-500 hover:bg-gold-400 text-maroon-900 font-bold text-sm px-6 py-3 rounded-xl transition-all">
-                        <i class="fas fa-phone-alt"></i>
-                        <span>Call Now</span>
-                    </a>
-                </div>
-                <i class="fas fa-om absolute -right-6 -bottom-6 text-[160px] text-white/5 group-hover:scale-110 transition-transform duration-500"></i>
-            </div>
-
-            <!-- Banner 2: Special Offer / Temple Size Murtis -->
-            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-amber-700 to-amber-900 text-white p-8 sm:p-10 flex flex-col justify-between min-h-[240px] shadow-lg group">
-                <div class="relative z-10 space-y-2 max-w-xs">
-                    <span class="text-amber-200 text-xs font-bold uppercase tracking-widest">Mandir & Home Temple</span>
-                    <h3 class="font-serif text-2xl sm:text-3xl font-bold">Custom Devi-Devta Murtis</h3>
-                    <p class="text-amber-100/80 text-sm">Handcrafted 1ft to 7ft sacred idols with traditional gold leaf & Meenakari shringar.</p>
-                </div>
-                <div class="relative z-10 pt-6">
-                    <button onclick="openInquiryModal('Custom Devi-Devta Murti Inquiry')" class="inline-flex items-center space-x-2 bg-white hover:bg-amber-50 text-maroon-900 font-bold text-sm px-6 py-3 rounded-xl transition-all">
-                        <i class="fab fa-whatsapp text-emerald-600 text-base"></i>
-                        <span>Explore on Call</span>
-                    </button>
-                </div>
-                <i class="fas fa-gopuram absolute -right-6 -bottom-6 text-[160px] text-white/5 group-hover:scale-110 transition-transform duration-500"></i>
-            </div>
+    <section id="estimator" class="py-16 bg-white border-y border-stone-200">
+      <div
+        class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center"
+      >
+        <div>
+          <h2 class="font-serif text-3xl font-bold text-maroon-900">
+            Price estimator
+          </h2>
+          <p class="text-stone-600 text-sm mt-2">
+            Get a ballpark in seconds. Final price depends on the carving detail
+            we confirm over a video call.
+          </p>
+          <div class="space-y-5 mt-6">
+            <label class="block text-sm font-semibold"
+              >Deity
+              <select
+                id="est-deity"
+                onchange="estimate()"
+                class="mt-1 w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white font-normal"
+              ></select
+            ></label>
+            <label class="block text-sm font-semibold"
+              >Height:
+              <span id="est-h-label" class="text-maroon-800">2 ft</span>
+              <input
+                id="est-h"
+                type="range"
+                min="1"
+                max="7"
+                step="0.5"
+                value="2"
+                oninput="estimate()"
+                class="w-full accent-maroon-800 mt-2"
+            /></label>
+            <fieldset class="text-sm">
+              <legend class="font-semibold mb-1">Finish</legend>
+              <div class="flex gap-2 flex-wrap" id="est-finish"></div>
+            </fieldset>
+          </div>
         </div>
+        <div
+          class="bg-gradient-to-br from-maroon-900 to-maroon-800 text-white rounded-3xl p-8 text-center shadow-xl"
+        >
+          <p class="text-amber-200 text-sm">Estimated price</p>
+          <p
+            id="est-price"
+            class="font-serif text-4xl sm:text-5xl font-bold text-gold-400 my-3"
+          >
+            ₹0
+          </p>
+          <p id="est-note" class="text-xs text-amber-100/70 mb-6">
+            Includes wooden crate packing
+          </p>
+          <button
+            onclick="estToEnquiry()"
+            class="w-full py-3.5 bg-gold-500 hover:bg-gold-400 text-maroon-900 font-bold rounded-xl"
+          >
+            Add to enquiry list
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- Most Popular / Best Sellers Section -->
-    <section id="bestsellers" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class="text-maroon-800 font-bold text-xs uppercase tracking-widest bg-amber-100 px-3 py-1 rounded-full">Most Popular</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-3">Best Selling Devi-Devta Murtis</h2>
-            <p class="text-stone-600 mt-2 text-sm sm:text-base">Signature handcrafted Makrana marble deities worshipped in home mandirs and temples across India & abroad.</p>
+    <section id="reviews" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4"
+      >
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">
+          Our Happy Clients
+        </h2>
+        <div class="flex gap-2">
+          <button
+            onclick="slide(-1)"
+            aria-label="Previous"
+            class="w-10 h-10 rounded-full border border-stone-300 hover:bg-white"
+          >
+            <i class="fas fa-chevron-left"></i></button
+          ><button
+            onclick="slide(1)"
+            aria-label="Next"
+            class="w-10 h-10 rounded-full border border-stone-300 hover:bg-white"
+          >
+            <i class="fas fa-chevron-right"></i>
+          </button>
         </div>
-
-        <div id="bestseller-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Injected via JS -->
-        </div>
+      </div>
+      <div
+        id="review-box"
+        class="bg-white rounded-3xl border border-stone-200 p-8 sm:p-10 max-w-3xl mx-auto text-center shadow-sm"
+      ></div>
+      <div id="dots" class="flex justify-center gap-2 mt-5"></div>
     </section>
 
-    <!-- Happy Clients / Google Reviews Section (Matches reference site) -->
-    <section id="reviews" class="py-16 bg-white border-y border-stone-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
-                <div class="text-center md:text-left">
-                    <span class="text-maroon-800 font-bold text-xs uppercase tracking-widest">Testimonials</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-1">Our Happy Clients</h2>
-                </div>
-
-                <!-- Google Rating Badge -->
-                <div class="bg-cream border border-stone-200 px-6 py-4 rounded-2xl flex items-center space-x-4 shadow-xs">
-                    <div class="w-10 h-10 rounded-full bg-white shadow-xs flex items-center justify-center font-bold text-xl text-blue-600 border border-stone-100">
-                        G
-                    </div>
-                    <div>
-                        <div class="flex items-center space-x-2">
-                            <span class="font-bold text-stone-900 text-lg">4.9 Rating</span>
-                            <div class="text-amber-400 text-sm">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                            </div>
-                        </div>
-                        <p class="text-xs text-stone-500">Based on Verified Google Reviews</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Reviews Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Review 1 -->
-                <div class="bg-cream p-6 rounded-2xl border border-stone-200/80 flex flex-col justify-between space-y-4">
-                    <div>
-                        <div class="flex text-amber-400 text-xs mb-3">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                        </div>
-                        <p class="text-stone-700 text-sm leading-relaxed italic">
-                            "Extremely satisfied with my purchase from Divya Marble Murti Arts. The murti is beautifully crafted with excellent finishing and attention to detail. It was delivered safely in perfect condition and offers outstanding quality at a reasonable price. Highly recommended!"
-                        </p>
-                    </div>
-                    <div class="flex items-center space-x-3 pt-3 border-t border-stone-200/70">
-                        <div class="w-10 h-10 rounded-full bg-maroon-800 text-white font-bold flex items-center justify-center">S</div>
-                        <div>
-                            <h4 class="font-bold text-sm text-stone-900">Shubham Ghosh</h4>
-                            <p class="text-xs text-stone-500">West Bengal, India</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Review 2 -->
-                <div class="bg-cream p-6 rounded-2xl border border-stone-200/80 flex flex-col justify-between space-y-4">
-                    <div>
-                        <div class="flex text-amber-400 text-xs mb-3">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                        </div>
-                        <p class="text-stone-700 text-sm leading-relaxed italic">
-                            "Very satisfied with my purchase. The murti was beautifully designed, well-finished, and delivered in perfect wooden crate condition. Great quality at a reasonable factory-direct price. Highly recommended."
-                        </p>
-                    </div>
-                    <div class="flex items-center space-x-3 pt-3 border-t border-stone-200/70">
-                        <div class="w-10 h-10 rounded-full bg-amber-700 text-white font-bold flex items-center justify-center">G</div>
-                        <div>
-                            <h4 class="font-bold text-sm text-stone-900">Gopal Sharma</h4>
-                            <p class="text-xs text-stone-500">Alwar, Rajasthan</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Review 3 -->
-                <div class="bg-cream p-6 rounded-2xl border border-stone-200/80 flex flex-col justify-between space-y-4">
-                    <div>
-                        <div class="flex text-amber-400 text-xs mb-3">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                        </div>
-                        <p class="text-stone-700 text-sm leading-relaxed italic">
-                            "Beautiful murtis, quality of pure Makrana white marble is very nice. The facial expressions of Radha Krishna and gold painting are truly divine."
-                        </p>
-                    </div>
-                    <div class="flex items-center space-x-3 pt-3 border-t border-stone-200/70">
-                        <div class="w-10 h-10 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center">M</div>
-                        <div>
-                            <h4 class="font-bold text-sm text-stone-900">Madhu Bala</h4>
-                            <p class="text-xs text-stone-500">Hyderabad, Telangana</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="faq" class="py-16 bg-white border-y border-stone-200">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2
+          class="font-serif text-3xl font-bold text-maroon-900 mb-6 text-center"
+        >
+          Common questions
+        </h2>
+        <div id="faq-list" class="space-y-3"></div>
+      </div>
     </section>
 
-    <!-- Footer (Matches reference site structure) -->
-    <footer id="contact" class="bg-stone-900 text-stone-300 pt-16 pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-stone-800">
-                <!-- Col 1: Brand Info -->
-                <div class="space-y-4">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-xl bg-maroon-800 border border-gold-500 flex items-center justify-center text-gold-400">
-                            <i class="fas fa-gopuram"></i>
-                        </div>
-                        <span class="font-serif text-xl font-bold text-white tracking-wide">DIVYA MARBLE</span>
-                    </div>
-                    <p class="text-sm text-stone-400 leading-relaxed">
-                        Crafting divine excellence through authentic Makrana marble since 2001. Bringing spirituality and timeless Indian craftsmanship to your home.
-                    </p>
-                </div>
-
-                <!-- Col 2: Quick Links -->
-                <div>
-                    <h4 class="font-serif text-white font-bold mb-4">Quick Links</h4>
-                    <ul class="space-y-2.5 text-sm text-stone-400">
-                        <li><a href="#home" class="hover:text-gold-400 transition-colors">Home</a></li>
-                        <li><a href="#about" class="hover:text-gold-400 transition-colors">About Us</a></li>
-                        <li><a href="#popular" class="hover:text-gold-400 transition-colors">Shop Murtis</a></li>
-                        <li><a href="#bestsellers" class="hover:text-gold-400 transition-colors">Best Sellers</a></li>
-                        <li><button onclick="openInquiryModal('Custom Order Inquiry')" class="hover:text-gold-400 transition-colors">Custom Orders</button></li>
-                    </ul>
-                </div>
-
-                <!-- Col 3: Get In Touch -->
-                <div>
-                    <h4 class="font-serif text-white font-bold mb-4">Get In Touch</h4>
-                    <ul class="space-y-3 text-sm text-stone-400">
-                        <li class="flex items-start space-x-2.5">
-                            <i class="fas fa-map-marker-alt text-gold-500 mt-1"></i>
-                            <span>Station Road, Ramgarh (Alwar), Rajasthan 301026, India</span>
-                        </li>
-                        <li class="flex items-center space-x-2.5">
-                            <i class="fas fa-phone-alt text-gold-500"></i>
-                            <a href="tel:+919829012345" class="hover:text-white">+91 98290 12345</a>
-                        </li>
-                        <li class="flex items-center space-x-2.5">
-                            <i class="fas fa-envelope text-gold-500"></i>
-                            <a href="mailto:info@divyamarblearts.in" class="hover:text-white">info@divyamarblearts.in</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Col 4: Business Hours -->
-                <div>
-                    <h4 class="font-serif text-white font-bold mb-4">Business Hours</h4>
-                    <div class="bg-stone-800/70 p-4 rounded-2xl border border-stone-700 space-y-2">
-                        <p class="text-sm font-semibold text-white">Monday - Sunday</p>
-                        <p class="text-sm text-stone-300">08:00 AM - 10:00 PM</p>
-                        <div class="pt-1">
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-ping"></span> Open Now
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bottom Copyright -->
-            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-4">
-                <p>&copy; 2026 Divya Marble Murti Arts. All Rights Reserved.</p>
-                <div class="flex space-x-4">
-                    <a href="#home" class="hover:text-stone-300">Privacy Policy</a>
-                    <span>•</span>
-                    <a href="#home" class="hover:text-stone-300">Terms of Service</a>
-                </div>
-            </div>
+    <footer id="contact" class="bg-stone-900 text-stone-300 pt-14 pb-8">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-10 border-b border-stone-800"
+      >
+        <div>
+          <span class="font-serif text-xl font-bold text-white"
+            >DIVYA MARBLE</span
+          >
+          <p class="text-sm text-stone-400 mt-3">
+            Authentic Makrana marble murtis, carved in Rajasthan since 2001.
+          </p>
         </div>
+        <ul class="space-y-3 text-sm text-stone-400">
+          <li>
+            <i class="fas fa-map-marker-alt text-gold-500 mr-2"></i>Station
+            Road, Ramgarh (Alwar), Rajasthan 301026
+          </li>
+          <li>
+            <i class="fas fa-phone-alt text-gold-500 mr-2"></i
+            ><a href="tel:+919829012345" class="hover:text-white"
+              >+91 98290 12345</a
+            >
+          </li>
+          <li>
+            <i class="fas fa-envelope text-gold-500 mr-2"></i
+            ><a href="mailto:info@divyamarblearts.in" class="hover:text-white"
+              >info@divyamarblearts.in</a
+            >
+          </li>
+        </ul>
+        <div
+          class="bg-stone-800/70 p-4 rounded-2xl border border-stone-700 text-sm"
+        >
+          <p class="font-semibold text-white">Monday – Sunday</p>
+          <p>8:00 AM – 10:00 PM</p>
+          <p id="open-status-2" class="mt-2 text-xs font-semibold"></p>
+        </div>
+      </div>
+      <p class="pt-6 text-xs text-stone-500 text-center">
+        &copy; 2026 Divya Marble Murti Arts. All rights reserved.
+      </p>
     </footer>
 
-    <!-- Floating WhatsApp Assistant Widget ("Need Help? Ask me! 👋") -->
-    <div class="fixed bottom-5 right-5 z-40 flex items-center space-x-3">
-        <button onclick="openInquiryModal('Direct WhatsApp / Call Inquiry')" class="hidden sm:flex items-center space-x-2 bg-white text-stone-800 px-4 py-2.5 rounded-full shadow-lg border border-stone-200 text-xs font-semibold hover:bg-amber-50 transition-all">
-            <span>Need Help? Ask me! 👋</span>
+    <!-- Floating buttons -->
+    <div class="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-3">
+      <button
+        id="topbtn"
+        onclick="scrollTo({ top: 0, behavior: 'smooth' })"
+        aria-label="Back to top"
+        class="hidden w-11 h-11 rounded-full bg-white border border-stone-300 shadow-lg"
+      >
+        <i class="fas fa-arrow-up"></i>
+      </button>
+      <button
+        onclick="openInquiry('Direct WhatsApp enquiry')"
+        aria-label="Chat on WhatsApp"
+        class="w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl text-2xl"
+      >
+        <i class="fab fa-whatsapp"></i>
+      </button>
+    </div>
+
+    <!-- Backdrop -->
+    <div
+      id="backdrop"
+      onclick="closeAll()"
+      class="hidden fixed inset-0 z-50 bg-stone-900/70"
+    ></div>
+
+    <!-- Drawer (wishlist / enquiry list) -->
+    <aside
+      id="drawer"
+      class="drawer closed fixed top-0 right-0 bottom-0 z-[60] w-full max-w-md bg-white shadow-2xl flex flex-col"
+      aria-label="Lists"
+    >
+      <div class="flex items-center justify-between p-5 border-b">
+        <h3
+          id="drawer-title"
+          class="font-serif text-xl font-bold text-maroon-900"
+        ></h3>
+        <button onclick="closeAll()" aria-label="Close">
+          <i class="fas fa-times text-xl text-stone-500"></i>
         </button>
-        <button onclick="openInquiryModal('Direct WhatsApp / Call Inquiry')" aria-label="Chat with us" class="w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-105">
-            <i class="fab fa-whatsapp"></i>
+      </div>
+      <div id="drawer-body" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div id="drawer-foot" class="p-5 border-t space-y-3"></div>
+    </aside>
+
+    <!-- Product modal -->
+    <div
+      id="product-modal"
+      class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 pointer-events-none"
+    >
+      <div
+        class="relative bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl pointer-events-auto grid md:grid-cols-2"
+      >
+        <button
+          onclick="closeAll()"
+          aria-label="Close"
+          class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90"
+        >
+          <i class="fas fa-times"></i>
         </button>
-    </div>
-
-    <!-- Buy Now / Quick Inquiry Modal -->
-    <div id="inquiry-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-        <div onclick="closeInquiryModal()" class="absolute inset-0 bg-stone-900/70 backdrop-blur-xs"></div>
-        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-amber-200 z-10">
-            <div class="flex justify-between items-start mb-4">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-maroon-800">Direct Factory Order</span>
-                    <h3 id="modal-product-title" class="font-serif text-xl font-bold text-stone-900 mt-0.5">Marble Saraswati Statue</h3>
-                </div>
-                <button onclick="closeInquiryModal()" class="text-stone-400 hover:text-stone-700 p-1">
-                    <i class="fas fa-times text-xl"></i>
-                </button>
-            </div>
-            <p class="text-xs text-stone-500 mb-5">Share your details below to receive live video call darshan, exact pricing, and shipping details for this murti.</p>
-            
-            <form onsubmit="handleOrderSubmit(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-stone-700 mb-1">Your Full Name *</label>
-                    <input type="text" required placeholder="e.g., Rajesh Sharma" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-maroon-800 focus:outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-stone-700 mb-1">Phone / WhatsApp Number *</label>
-                    <input type="tel" required placeholder="e.g., +91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-maroon-800 focus:outline-none text-sm">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold text-stone-700 mb-1">Preferred Height</label>
-                        <select class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-maroon-800 focus:outline-none text-sm bg-white">
-                            <option>12 Inches (1 Ft)</option>
-                            <option>18 Inches (1.5 Ft)</option>
-                            <option>24 Inches (2 Ft)</option>
-                            <option>36 Inches (3 Ft)</option>
-                            <option>Custom Temple Size</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-stone-700 mb-1">Delivery City</label>
-                        <input type="text" placeholder="e.g., Mumbai / Delhi" class="w-full px-3 py-2.5 rounded-xl border border-stone-300 focus:border-maroon-800 focus:outline-none text-sm">
-                    </div>
-                </div>
-                <button type="submit" class="w-full py-3.5 bg-maroon-800 hover:bg-maroon-900 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center space-x-2">
-                    <i class="fab fa-whatsapp text-gold-400 text-lg"></i>
-                    <span>Get Price & Live Photos</span>
-                </button>
-            </form>
+        <img
+          id="pm-img"
+          alt=""
+          class="w-full h-64 md:h-full object-cover md:rounded-l-3xl bg-stone-100"
+        />
+        <div class="p-6 space-y-4">
+          <span id="pm-cat" class="text-xs font-bold text-maroon-800"></span>
+          <h3
+            id="pm-title"
+            class="font-serif text-2xl font-bold text-stone-900"
+          ></h3>
+          <p id="pm-desc" class="text-sm text-stone-600 leading-relaxed"></p>
+          <div>
+            <p class="text-xs font-semibold mb-2">Choose height</p>
+            <div id="pm-sizes" class="flex flex-wrap gap-2"></div>
+          </div>
+          <p class="text-sm text-stone-500">
+            Approx. price
+            <span
+              id="pm-price"
+              class="font-serif text-2xl font-bold text-maroon-800 ml-1"
+            ></span>
+          </p>
+          <div class="flex gap-2">
+            <button
+              onclick="addFromModal()"
+              class="flex-1 py-3 bg-maroon-800 hover:bg-maroon-900 text-white font-bold rounded-xl text-sm"
+            >
+              Add to enquiry list
+            </button>
+            <button
+              id="pm-heart"
+              onclick="toggleWish(pm.id)"
+              aria-label="Save"
+              class="heart w-12 rounded-xl border border-stone-300"
+            >
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+          <a
+            id="pm-wa"
+            target="_blank"
+            rel="noopener"
+            class="block text-center py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm"
+            ><i class="fab fa-whatsapp mr-1"></i> Ask about this murti</a
+          >
         </div>
+      </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-24 right-5 z-50 transform translate-y-12 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-stone-900 text-white px-5 py-3 rounded-xl shadow-xl border border-gold-500/40 flex items-center space-x-2.5 text-sm">
-            <i class="fas fa-check-circle text-gold-400"></i>
-            <span id="toast-msg">Inquiry received!</span>
+    <!-- Inquiry modal -->
+    <div
+      id="inquiry-modal"
+      class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 pointer-events-none"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl pointer-events-auto max-h-[92vh] overflow-y-auto"
+      >
+        <div class="flex justify-between mb-3">
+          <h3
+            id="iq-title"
+            class="font-serif text-xl font-bold text-stone-900"
+          ></h3>
+          <button onclick="closeAll()" aria-label="Close">
+            <i class="fas fa-times text-xl text-stone-400"></i>
+          </button>
         </div>
+        <p class="text-xs text-stone-500 mb-4">
+          We reply on WhatsApp with photos, price and live video darshan.
+        </p>
+        <form onsubmit="sendInquiry(event)" class="space-y-3">
+          <input
+            id="iq-name"
+            required
+            placeholder="Your full name"
+            class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-maroon-800 focus:outline-none"
+          />
+          <input
+            id="iq-phone"
+            required
+            type="tel"
+            pattern="[+0-9 ]{10,15}"
+            title="Enter a valid phone number"
+            placeholder="Phone / WhatsApp number"
+            class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-maroon-800 focus:outline-none"
+          />
+          <input
+            id="iq-city"
+            placeholder="Delivery city / country"
+            class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-maroon-800 focus:outline-none"
+          />
+          <textarea
+            id="iq-note"
+            rows="2"
+            placeholder="Anything else? (size, gold work, date needed)"
+            class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-maroon-800 focus:outline-none"
+          ></textarea>
+          <button
+            class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl"
+          >
+            <i class="fab fa-whatsapp mr-1"></i> Send on WhatsApp
+          </button>
+        </form>
+      </div>
     </div>
 
-    <!-- JavaScript Data & Interactions -->
+    <div
+      id="toast"
+      class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[70] opacity-0 translate-y-4 transition-all duration-300 pointer-events-none"
+    >
+      <div
+        class="bg-stone-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm flex items-center gap-2"
+      >
+        <i class="fas fa-check-circle text-gold-400"></i
+        ><span id="toast-msg"></span>
+      </div>
+    </div>
+
     <script>
-        // Popular Collection Data (100% Devi-Devta Murtis)
-        const popularProducts = [
-            {
-                title: "Marble Saraswati Mata Murti",
-                subtitle: "Pure White Makrana Marble Maa Saraswati Statue with Gold Painted Veena & Swan",
-                category: "Devi Murtis",
-                image: "https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=600&q=80",
-                fallback: "Marble+Saraswati+Mata"
-            },
-            {
-                title: "Marble Sherawali Durga Maa Murti",
-                subtitle: "Handcrafted Marble Ashtabhuja Durga Maa Murti on Lion with Traditional Shringar",
-                category: "Devi Murtis",
-                image: "https://images.unsplash.com/photo-1599030302555-3915a3f3a9d8?auto=format&fit=crop&w=600&q=80",
-                fallback: "Marble+Durga+Maa"
-            },
-            {
-                title: "Marble Shiv Parivar Statue",
-                subtitle: "Exquisite White Marble Lord Shiva, Maa Parvati, Ganesha & Kartikeya Parivar Idol",
-                category: "Yugal & Parivar",
-                image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=600&q=80",
-                fallback: "Marble+Shiv+Parivar"
-            },
-            {
-                title: "Marble Radha Krishna Yugal Murti",
-                subtitle: "Handcrafted Pure White Makrana Marble Radha Krishna Statue with Gold Border Work",
-                category: "Yugal & Parivar",
-                image: "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=600&q=80",
-                fallback: "Marble+Radha+Krishna"
-            },
-            {
-                title: "Marble Ram Darbar Murti",
-                subtitle: "Detailed Marble Ram Darbar featuring Prabhu Shri Ram, Maa Sita, Laxman & Hanuman Ji",
-                category: "Yugal & Parivar",
-                image: "https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?auto=format&fit=crop&w=600&q=80",
-                fallback: "Marble+Ram+Darbar"
-            },
-            {
-                title: "Marble Ganpati Bappa Murti",
-                subtitle: "Auspicious Gold Painted Lord Ganesha Marble Idol for Home Mandir & Sanctum",
-                category: "Devta Murtis",
-                image: "https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?auto=format&fit=crop&w=600&q=80",
-                fallback: "Marble+Ganpati+Bappa"
-            },
-            {
-                title: "Marble Panchmukhi Hanuman Ji",
-                subtitle: "Hand-Carved Makrana Marble Sankat Mochan Hanuman Ji Murti with Gada & Tilak",
-                category: "Devta Murtis",
-                image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=600&q=80",
-                fallback: "Marble+Hanuman+Ji"
-            },
-            {
-                title: "Marble Maa Laxmi Narayan Murti",
-                subtitle: "Divine Standing Goddess Mahalaxmi & Lord Vishnu Idol in Pure White Marble",
-                category: "Devi Murtis",
-                image: "https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=600&q=80",
-                fallback: "Maa+Laxmi+Murti"
-            }
-        ];
+      const WA = "919829012345";
+      const IMG = {
+        a: "photo-1621847468516-1ed5d0df56fe",
+        b: "photo-1599030302555-3915a3f3a9d8",
+        c: "photo-1582510003544-4d00b7f74220",
+        d: "photo-1606293926075-69a00dbfde81",
+        e: "photo-1604608672516-f1b9b1d37076",
+        f: "photo-1567591414240-e9c1e59f3e06",
+        g: "photo-1545389336-cf090694435e",
+      };
+      // base = approx price in ₹ for a 2 ft murti
+      const P = [
+        {
+          id: 1,
+          t: "Saraswati Mata Murti",
+          c: "Devi Murtis",
+          img: "a",
+          base: 28000,
+          pop: 9,
+          d: "Pure white Makrana marble Maa Saraswati with gold-painted veena and swan.",
+        },
+        {
+          id: 2,
+          t: "Sherawali Durga Maa Murti",
+          c: "Devi Murtis",
+          img: "b",
+          base: 36000,
+          pop: 8,
+          d: "Ashtabhuja Durga Maa on lion with traditional shringar.",
+        },
+        {
+          id: 3,
+          t: "Shiv Parivar Statue",
+          c: "Yugal & Parivar",
+          img: "c",
+          base: 42000,
+          pop: 9,
+          d: "Lord Shiva, Maa Parvati, Ganesha and Kartikeya in one fine-carved set.",
+        },
+        {
+          id: 4,
+          t: "Radha Krishna Yugal Murti",
+          c: "Yugal & Parivar",
+          img: "d",
+          base: 34000,
+          pop: 10,
+          d: "Hand-carved Radha Krishna with gold border work and Iskcon-style expression.",
+        },
+        {
+          id: 5,
+          t: "Ram Darbar Murti",
+          c: "Yugal & Parivar",
+          img: "e",
+          base: 55000,
+          pop: 8,
+          d: "Prabhu Shri Ram, Maa Sita, Laxman and Hanuman Ji on one base.",
+        },
+        {
+          id: 6,
+          t: "Ganpati Bappa Murti",
+          c: "Devta Murtis",
+          img: "f",
+          base: 18000,
+          pop: 10,
+          d: "Auspicious gold-painted Lord Ganesha for home mandir and sanctum.",
+        },
+        {
+          id: 7,
+          t: "Panchmukhi Hanuman Ji",
+          c: "Devta Murtis",
+          img: "c",
+          base: 26000,
+          pop: 7,
+          d: "Hand-carved Sankat Mochan Hanuman Ji with gada and tilak.",
+        },
+        {
+          id: 8,
+          t: "Maa Laxmi Narayan Murti",
+          c: "Devi Murtis",
+          img: "a",
+          base: 38000,
+          pop: 7,
+          d: "Standing Goddess Mahalaxmi with Lord Vishnu in pure white marble.",
+        },
+        {
+          id: 9,
+          t: "Khatu Shyam Baba Murti",
+          c: "Devta Murtis",
+          img: "e",
+          base: 24000,
+          pop: 9,
+          d: "Seated Khatu Shyam Baba with detailed crown and gold work.",
+        },
+        {
+          id: 10,
+          t: "Shirdi Sai Baba Murti",
+          c: "Devta Murtis",
+          img: "g",
+          base: 22000,
+          pop: 9,
+          d: "Serene Sai Baba on throne, finely finished in white marble.",
+        },
+        {
+          id: 11,
+          t: "Vittala Rukmani Murti",
+          c: "Yugal & Parivar",
+          img: "c",
+          base: 40000,
+          pop: 6,
+          d: "Vittala and Rukmani Mata standing pair in Makrana marble.",
+        },
+        {
+          id: 12,
+          t: "Maa Kali Murti",
+          c: "Devi Murtis",
+          img: "b",
+          base: 32000,
+          pop: 6,
+          d: "Powerful Mahakali with intricate details and gold shringar.",
+        },
+      ];
+      const CATS = ["All", "Devta Murtis", "Devi Murtis", "Yugal & Parivar"];
+      const SIZES = [1, 1.5, 2, 3, 4, 5, 7];
+      const sizeMult = (h) => Math.pow(h / 2, 1.6);
+      const FIN = {
+        "Plain white": 1,
+        "Gold painted": 1.18,
+        "Meenakari + gold leaf": 1.4,
+      };
+      const inr = (n) =>
+        "₹" + (Math.round(n / 100) * 100).toLocaleString("en-IN");
+      const price = (p, h, f = 1) => p.base * sizeMult(h) * f;
+      const imgUrl = (p, w) =>
+        `https://images.unsplash.com/${IMG[p.img]}?auto=format&fit=crop&w=${w}&q=80`;
+      const fb = (t) =>
+        `https://placehold.co/600x600/6b1414/fde047?text=${encodeURIComponent(t)}`;
+      const store = {
+        get(k, d) {
+          try {
+            return JSON.parse(localStorage.getItem(k)) || d;
+          } catch (e) {
+            return d;
+          }
+        },
+        set(k, v) {
+          try {
+            localStorage.setItem(k, JSON.stringify(v));
+          } catch (e) {}
+        },
+      };
+      const state = { cat: "All", q: "", sort: "pop" };
+      let wish = store.get("dm_wish", []),
+        cart = store.get("dm_cart", []),
+        pm = { id: null, h: 2 },
+        drawerMode = "cart";
 
-        // Best Sellers Data (100% Devi-Devta Murtis)
-        const bestSellers = [
-            {
-                title: "Iskcon Radha Krishna Marble Murti",
-                tag: "Yugal Jodi",
-                image: "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=600&q=80",
-                fallback: "Iskcon+Radha+Krishna"
-            },
-            {
-                title: "Khatu Shyam Baba Marble Murti",
-                tag: "Devta Murti",
-                image: "https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?auto=format&fit=crop&w=600&q=80",
-                fallback: "Khatu+Shyam+Ji"
-            },
-            {
-                title: "Vittala Rukmani Marble Murti",
-                tag: "Yugal Jodi",
-                image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=600&q=80",
-                fallback: "Vittala+Rukmani+Murti"
-            },
-            {
-                title: "Shirdi Sai Baba Marble Murti",
-                tag: "Devta Murti",
-                image: "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=600&q=80",
-                fallback: "Shirdi+Sai+Baba"
-            },
-            {
-                title: "Lord Swaminarayan Marble Idol",
-                tag: "Devta Murti",
-                image: "https://images.unsplash.com/photo-1567591414240-e9c1e59f3e06?auto=format&fit=crop&w=600&q=80",
-                fallback: "Swaminarayan+Idol"
-            },
-            {
-                title: "Maa Kali & Mahakali Marble Murti",
-                tag: "Devi Murti",
-                image: "https://images.unsplash.com/photo-1599030302555-3915a3f3a9d8?auto=format&fit=crop&w=600&q=80",
-                fallback: "Maa+Kali+Murti"
-            },
-            {
-                title: "Gold Painted Maa Saraswati Murti",
-                tag: "Devi Murti",
-                image: "https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=600&q=80",
-                fallback: "Gold+Saraswati+Mata"
-            },
-            {
-                title: "Lord Dattatreya Marble Murti",
-                tag: "Devta Murti",
-                image: "https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?auto=format&fit=crop&w=600&q=80",
-                fallback: "Lord+Dattatreya"
-            }
-        ];
+      // ---------- Shop grid ----------
+      function setSearch(v) {
+        state.q = v.trim().toLowerCase();
+        document.getElementById("search").value = v;
+        document.getElementById("hero-search").value = v;
+        render();
+      }
+      function resetFilters() {
+        state.cat = "All";
+        setSearch("");
+      }
+      function renderFilters() {
+        document.getElementById("filters").innerHTML = CATS.map(
+          (c) =>
+            `<button onclick="state.cat='${c}';render()" class="px-4 py-2 rounded-full text-sm font-semibold transition ${state.cat === c ? "bg-maroon-800 text-white" : "bg-white border border-stone-300 text-stone-700 hover:border-maroon-800"}">${c === "All" ? "All deities" : c}</button>`,
+        ).join("");
+      }
+      function render() {
+        renderFilters();
+        let items = P.filter(
+          (p) =>
+            (state.cat === "All" || p.c === state.cat) &&
+            (p.t + " " + p.d + " " + p.c).toLowerCase().includes(state.q),
+        );
+        const s = {
+          pop: (a, b) => b.pop - a.pop,
+          low: (a, b) => a.base - b.base,
+          high: (a, b) => b.base - a.base,
+          az: (a, b) => a.t.localeCompare(b.t),
+        }[state.sort];
+        items.sort(s);
+        document.getElementById("result-count").textContent =
+          `${items.length} murti${items.length === 1 ? "" : "s"} shown`;
+        document
+          .getElementById("empty")
+          .classList.toggle("hidden", items.length > 0);
+        document.getElementById("grid").innerHTML = items
+          .map(
+            (p) => `
+ <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden hover:shadow-xl transition flex flex-col group">
+  <div class="relative h-60 bg-stone-100 overflow-hidden cursor-pointer" onclick="openProduct(${p.id})">
+   <img loading="lazy" src="${imgUrl(p, 600)}" onerror="this.onerror=null;this.src='${fb(p.t)}'" alt="${p.t}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+   <span class="absolute top-3 left-3 bg-white/95 text-maroon-900 text-[11px] font-bold px-3 py-1 rounded-full">${p.c}</span>
+   ${p.pop >= 9 ? '<span class="absolute bottom-3 left-3 bg-maroon-900/90 text-gold-300 text-[11px] font-bold px-3 py-1 rounded-full">Best seller</span>' : ""}
+  </div>
+  <button onclick="toggleWish(${p.id})" aria-label="Save ${p.t}" class="heart ${wish.includes(p.id) ? "on" : ""} absolute mt-3 ml-[calc(100%-3.25rem)] w-9 h-9 rounded-full bg-white/95 shadow"><i class="${wish.includes(p.id) ? "fas" : "far"} fa-heart"></i></button>
+  <div class="p-4 flex-1">
+   <h3 class="font-serif font-bold text-stone-900">${p.t}</h3>
+   <p class="text-xs text-stone-500 mt-1 line-clamp-2">${p.d}</p>
+   <p class="text-sm mt-2 text-stone-600">From <b class="text-maroon-800">${inr(price(p, 1))}</b></p>
+  </div>
+  <div class="px-4 pb-4 grid grid-cols-2 gap-2">
+   <button onclick="openProduct(${p.id})" class="py-2.5 border-2 border-maroon-800 text-maroon-800 hover:bg-maroon-800 hover:text-white text-xs font-bold rounded-xl transition">View details</button>
+   <button onclick="addToCart(${p.id},2)" class="py-2.5 bg-maroon-800 hover:bg-maroon-900 text-white text-xs font-bold rounded-xl transition">Add to list</button>
+  </div>
+ </div>`,
+          )
+          .join("");
+      }
 
-        // Render Popular Collection Cards
-        function renderPopular(items) {
-            const grid = document.getElementById('popular-grid');
-            grid.innerHTML = items.map(item => `
-                <div class="bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-64 bg-stone-100 overflow-hidden">
-                            <img src="${item.image}" 
-                                 onerror="this.src='https://placehold.co/600x600/6b1414/fde047?text=${item.fallback}'"
-                                 alt="${item.title}" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-3 left-3 bg-white/95 text-maroon-900 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
-                                ${item.category}
-                            </span>
-                        </div>
-                        <div class="p-4">
-                            <h3 class="font-serif font-bold text-base text-stone-900 group-hover:text-maroon-800 transition-colors">${item.title}</h3>
-                            <p class="text-xs text-stone-500 mt-1.5 line-clamp-2 leading-relaxed">${item.subtitle}</p>
-                        </div>
-                    </div>
-                    <div class="px-4 pb-4 pt-1">
-                        <button onclick="openInquiryModal('${item.title}')" class="w-full py-2.5 bg-maroon-800 hover:bg-maroon-900 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-colors flex items-center justify-center space-x-2">
-                            <span>Buy Now</span>
-                            <i class="fas fa-arrow-right text-[10px] text-gold-400"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
+      // ---------- Product modal ----------
+      function openProduct(id) {
+        pm.id = id;
+        pm.h = 2;
+        const p = P.find((x) => x.id === id);
+        const im = document.getElementById("pm-img");
+        im.onerror = () => {
+          im.onerror = null;
+          im.src = fb(p.t);
+        };
+        im.src = imgUrl(p, 800);
+        im.alt = p.t;
+        pm_set("pm-cat", p.c);
+        pm_set("pm-title", p.t);
+        pm_set("pm-desc", p.d);
+        drawPM();
+        show("product-modal");
+      }
+      function pm_set(i, t) {
+        document.getElementById(i).textContent = t;
+      }
+      function drawPM() {
+        const p = P.find((x) => x.id === pm.id);
+        document.getElementById("pm-sizes").innerHTML = SIZES.map(
+          (h) =>
+            `<button onclick="pm.h=${h};drawPM()" class="px-3 py-1.5 rounded-full text-xs font-semibold border ${pm.h === h ? "bg-maroon-800 text-white border-maroon-800" : "border-stone-300 hover:border-maroon-800"}">${h} ft</button>`,
+        ).join("");
+        pm_set("pm-price", inr(price(p, pm.h)));
+        const hb = document.getElementById("pm-heart");
+        hb.classList.toggle("on", wish.includes(p.id));
+        hb.innerHTML = `<i class="${wish.includes(p.id) ? "fas" : "far"} fa-heart"></i>`;
+        document.getElementById("pm-wa").href =
+          `https://wa.me/${WA}?text=${encodeURIComponent(`Namaste, I am interested in ${p.t} (${pm.h} ft). Please share photos and price.`)}`;
+      }
+      function addFromModal() {
+        addToCart(pm.id, pm.h);
+        closeAll();
+      }
+
+      // ---------- Wishlist & cart ----------
+      function save() {
+        store.set("dm_wish", wish);
+        store.set("dm_cart", cart);
+        document.getElementById("wish-count").textContent = wish.length;
+        document.getElementById("cart-count").textContent = cart.reduce(
+          (s, i) => s + i.q,
+          0,
+        );
+      }
+      function toggleWish(id) {
+        const i = wish.indexOf(id);
+        i > -1 ? wish.splice(i, 1) : wish.push(id);
+        save();
+        render();
+        if (
+          pm.id === id &&
+          !document.getElementById("product-modal").classList.contains("hidden")
+        )
+          drawPM();
+        if (
+          !document.getElementById("drawer").classList.contains("closed") &&
+          drawerMode === "wish"
+        )
+          drawDrawer();
+        toast(i > -1 ? "Removed from saved" : "Saved to wishlist");
+      }
+      function addToCart(id, h) {
+        const x = cart.find((i) => i.id === id && i.h === h);
+        x ? x.q++ : cart.push({ id, h, q: 1 });
+        save();
+        toast("Added to enquiry list");
+      }
+      function chg(idx, d) {
+        cart[idx].q += d;
+        if (cart[idx].q < 1) cart.splice(idx, 1);
+        save();
+        drawDrawer();
+      }
+      function openDrawer(m) {
+        drawerMode = m;
+        drawDrawer();
+        document.getElementById("drawer").classList.remove("closed");
+        document.getElementById("backdrop").classList.remove("hidden");
+      }
+      function drawDrawer() {
+        const b = document.getElementById("drawer-body"),
+          f = document.getElementById("drawer-foot");
+        document.getElementById("drawer-title").textContent =
+          drawerMode === "cart" ? "Enquiry list" : "Saved murtis";
+        if (drawerMode === "wish") {
+          b.innerHTML = wish.length
+            ? wish
+                .map((id) => {
+                  const p = P.find((x) => x.id === id);
+                  return row(
+                    p,
+                    `<button onclick="addToCart(${id},2)" class="text-xs text-maroon-800 font-semibold">Add to list</button><button onclick="toggleWish(${id})" class="text-xs text-stone-400 ml-3">Remove</button>`,
+                    `From ${inr(price(p, 1))}`,
+                  );
+                })
+                .join("")
+            : '<p class="text-stone-500 text-sm text-center py-12">Tap the heart on any murti to save it here.</p>';
+          f.innerHTML = "";
+          return;
         }
-
-        // Render Best Sellers Grid
-        function renderBestSellers() {
-            const grid = document.getElementById('bestseller-grid');
-            grid.innerHTML = bestSellers.map(item => `
-                <div class="bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                        <div class="relative h-64 bg-stone-100 overflow-hidden">
-                            <img src="${item.image}" 
-                                 onerror="this.src='https://placehold.co/600x600/4a0d0d/fde047?text=${item.fallback}'"
-                                 alt="${item.title}" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-3 right-3 bg-maroon-900/90 text-gold-300 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                                ${item.tag}
-                            </span>
-                        </div>
-                        <div class="p-4">
-                            <h3 class="font-serif font-bold text-base text-stone-900 group-hover:text-maroon-800 transition-colors">${item.title}</h3>
-                        </div>
-                    </div>
-                    <div class="px-4 pb-4">
-                        <button onclick="openInquiryModal('${item.title}')" class="w-full py-2.5 border-2 border-maroon-800 text-maroon-800 hover:bg-maroon-800 hover:text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-colors">
-                            BUY NOW
-                        </button>
-                    </div>
-                </div>
-            `).join('');
+        if (!cart.length) {
+          b.innerHTML =
+            '<p class="text-stone-500 text-sm text-center py-12">Your list is empty. Add murtis to get one combined quote on WhatsApp.</p>';
+          f.innerHTML = "";
+          return;
         }
+        b.innerHTML = cart
+          .map((c, i) => {
+            const p = P.find((x) => x.id === c.id);
+            return row(
+              p,
+              `<button onclick="chg(${i},-1)" class="w-7 h-7 rounded-full border" aria-label="Less">−</button><span class="mx-2 text-sm font-semibold">${c.q}</span><button onclick="chg(${i},1)" class="w-7 h-7 rounded-full border" aria-label="More">+</button>`,
+              `${c.h} ft · ≈ ${inr(price(p, c.h) * c.q)}`,
+            );
+          })
+          .join("");
+        const total = cart.reduce(
+          (s, c) =>
+            s +
+            price(
+              P.find((x) => x.id === c.id),
+              c.h,
+            ) *
+              c.q,
+          0,
+        );
+        f.innerHTML = `<div class="flex justify-between text-sm"><span>Estimated total</span><b class="font-serif text-lg text-maroon-800">${inr(total)}</b></div><p class="text-xs text-stone-500">Estimate only. Final price confirmed after we see your choices.</p><button onclick="openInquiry('Enquiry for ${cart.length} item(s)',true)" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl"><i class="fab fa-whatsapp mr-1"></i> Get quote on WhatsApp</button><button onclick="cart=[];save();drawDrawer()" class="w-full text-xs text-stone-500 underline">Clear list</button>`;
+      }
+      function row(p, actions, sub) {
+        return `<div class="flex gap-3 items-center border border-stone-200 rounded-xl p-2"><img src="${imgUrl(p, 200)}" onerror="this.onerror=null;this.src='${fb("Murti")}'" alt="" class="w-16 h-16 rounded-lg object-cover bg-stone-100"><div class="flex-1 min-w-0"><p class="font-semibold text-sm truncate">${p.t}</p><p class="text-xs text-stone-500">${sub}</p><div class="mt-1 flex items-center">${actions}</div></div></div>`;
+      }
 
-        // Filter Popular Collection
-        function filterPopular(category) {
-            document.querySelectorAll('.pop-filter').forEach(btn => {
-                if (btn.textContent.trim() === category || (category === 'All' && btn.textContent.includes('All'))) {
-                    btn.classList.add('bg-maroon-800', 'text-white');
-                    btn.classList.remove('bg-white', 'text-stone-700', 'border', 'border-stone-300');
-                } else {
-                    btn.classList.remove('bg-maroon-800', 'text-white');
-                    btn.classList.add('bg-white', 'text-stone-700', 'border', 'border-stone-300');
-                }
-            });
+      // ---------- Inquiry (real WhatsApp link) ----------
+      let iqCart = false;
+      function openInquiry(title, withCart) {
+        iqCart = !!withCart;
+        closeAll(true);
+        pm_set("iq-title", title);
+        show("inquiry-modal");
+      }
+      function sendInquiry(e) {
+        e.preventDefault();
+        const v = (id) => document.getElementById(id).value.trim();
+        let msg = `Namaste! I am ${v("iq-name")} (${v("iq-phone")}). `;
+        if (iqCart && cart.length)
+          msg +=
+            "I would like a quote for:\n" +
+            cart
+              .map(
+                (c) =>
+                  `• ${P.find((x) => x.id === c.id).t}, ${c.h} ft × ${c.q}`,
+              )
+              .join("\n");
+        else msg += document.getElementById("iq-title").textContent + ".";
+        if (v("iq-city")) msg += `\nDelivery to: ${v("iq-city")}`;
+        if (v("iq-note")) msg += `\nNote: ${v("iq-note")}`;
+        window.open(
+          `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,
+          "_blank",
+          "noopener",
+        );
+        e.target.reset();
+        closeAll();
+        toast("Opening WhatsApp…");
+      }
 
-            if (category === 'All') {
-                renderPopular(popularProducts);
-            } else {
-                renderPopular(popularProducts.filter(p => p.category === category));
-            }
-        }
+      // ---------- Estimator ----------
+      let finish = "Plain white";
+      function initEstimator() {
+        document.getElementById("est-deity").innerHTML = P.map(
+          (p) => `<option value="${p.id}">${p.t}</option>`,
+        ).join("");
+        drawFinish();
+        estimate();
+      }
+      function drawFinish() {
+        document.getElementById("est-finish").innerHTML = Object.keys(FIN)
+          .map(
+            (f) =>
+              `<button onclick="finish='${f}';drawFinish();estimate()" class="px-4 py-2 rounded-full border text-xs font-semibold ${finish === f ? "bg-maroon-800 text-white border-maroon-800" : "border-stone-300 hover:border-maroon-800"}">${f}</button>`,
+          )
+          .join("");
+      }
+      function estimate() {
+        const p = P.find(
+            (x) => x.id == document.getElementById("est-deity").value,
+          ),
+          h = +document.getElementById("est-h").value;
+        document.getElementById("est-h-label").textContent = h + " ft";
+        const v = price(p, h, FIN[finish]);
+        document.getElementById("est-price").textContent =
+          `${inr(v * 0.9)} – ${inr(v * 1.1)}`;
+      }
+      function estToEnquiry() {
+        const id = +document.getElementById("est-deity").value,
+          h = +document.getElementById("est-h").value;
+        addToCart(id, h);
+        openDrawer("cart");
+      }
 
-        // Modal & Menu Controls
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
+      // ---------- Reviews carousel ----------
+      const R = [
+        [
+          "Shubham Ghosh",
+          "West Bengal",
+          "Beautifully crafted with excellent finishing and attention to detail. Delivered safely in perfect condition at a fair price.",
+        ],
+        [
+          "Gopal Sharma",
+          "Alwar, Rajasthan",
+          "Delivered in a sturdy wooden crate, beautifully designed and well-finished. Great factory-direct price.",
+        ],
+        [
+          "Madhu Bala",
+          "Hyderabad, Telangana",
+          "Pure Makrana white marble quality. The facial expressions of Radha Krishna and the gold painting are truly divine.",
+        ],
+      ];
+      let ri = 0,
+        rt;
+      function drawReview() {
+        const r = R[ri];
+        document.getElementById("review-box").innerHTML =
+          `<div class="text-amber-400 mb-3">${'<i class="fas fa-star"></i>'.repeat(5)}</div><p class="text-stone-700 italic leading-relaxed">“${r[2]}”</p><p class="mt-5 font-bold">${r[0]}</p><p class="text-xs text-stone-500">${r[1]}</p>`;
+        document.getElementById("dots").innerHTML = R.map(
+          (_, i) =>
+            `<button onclick="ri=${i};drawReview();auto()" aria-label="Review ${i + 1}" class="w-2.5 h-2.5 rounded-full ${i === ri ? "bg-maroon-800" : "bg-stone-300"}"></button>`,
+        ).join("");
+      }
+      function slide(d) {
+        ri = (ri + d + R.length) % R.length;
+        drawReview();
+        auto();
+      }
+      function auto() {
+        clearInterval(rt);
+        if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
+          rt = setInterval(() => slide(1), 6000);
+      }
 
-        function openInquiryModal(productName) {
-            document.getElementById('modal-product-title').textContent = productName;
-            document.getElementById('inquiry-modal').classList.remove('hidden');
-        }
+      // ---------- FAQ ----------
+      const F = [
+        [
+          "Is the marble genuine Makrana?",
+          "Yes. Every murti is carved from pure Makrana marble, the same stone used for the Taj Mahal. We share quarry and workshop photos on request.",
+        ],
+        [
+          "Can I order a custom size or design?",
+          "Yes. We carve from 1 ft up to 7 ft, and can follow your reference photo or traditional shastra proportions.",
+        ],
+        [
+          "How is the murti shipped?",
+          "Packed in a padded wooden crate and fully insured. We deliver across India and to 40+ countries.",
+        ],
+        [
+          "How long does a custom murti take?",
+          "Ready designs ship in 3–7 days. Custom carving takes 3–8 weeks depending on size and detail.",
+        ],
+        [
+          "Can I see the murti before paying?",
+          "Yes. We send photos and do a live video darshan before you confirm.",
+        ],
+      ];
+      function drawFaq() {
+        document.getElementById("faq-list").innerHTML = F.map(
+          (f) =>
+            `<div class="faq border border-stone-200 rounded-xl bg-cream"><button onclick="this.parentElement.classList.toggle('open')" class="w-full flex justify-between items-center p-4 text-left font-semibold text-sm">${f[0]}<i class="fas fa-chevron-down chev text-xs transition"></i></button><div class="faq-a"><p class="px-4 pb-4 text-sm text-stone-600">${f[1]}</p></div></div>`,
+        ).join("");
+      }
 
-        function closeInquiryModal() {
-            document.getElementById('inquiry-modal').classList.add('hidden');
-        }
-
-        function handleOrderSubmit(e) {
-            e.preventDefault();
-            e.target.reset();
-            closeInquiryModal();
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = "Thank you! Our team will share photos & pricing on WhatsApp shortly.";
-            toast.classList.remove('translate-y-12', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-12', 'opacity-0');
-            }, 3500);
-        }
-
-        // Initialize Page
-        window.addEventListener('DOMContentLoaded', () => {
-            renderPopular(popularProducts);
-            renderBestSellers();
+      // ---------- Utilities ----------
+      function show(id) {
+        document.getElementById(id).classList.remove("hidden");
+        document.getElementById("backdrop").classList.remove("hidden");
+      }
+      function closeAll(keep) {
+        ["product-modal", "inquiry-modal"].forEach((i) =>
+          document.getElementById(i).classList.add("hidden"),
+        );
+        document.getElementById("drawer").classList.add("closed");
+        if (!keep) document.getElementById("backdrop").classList.add("hidden");
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAll();
+      });
+      let tt;
+      function toast(m) {
+        const t = document.getElementById("toast");
+        document.getElementById("toast-msg").textContent = m;
+        t.classList.remove("opacity-0", "translate-y-4");
+        clearTimeout(tt);
+        tt = setTimeout(
+          () => t.classList.add("opacity-0", "translate-y-4"),
+          2500,
+        );
+      }
+      function openStatus() {
+        const h = new Date(
+            new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }),
+          ).getHours(),
+          o = h >= 8 && h < 22;
+        [
+          ["open-status", o ? "text-emerald-400" : "text-amber-300"],
+          ["open-status-2", o ? "text-emerald-400" : "text-amber-300"],
+        ].forEach(([id, c]) => {
+          const e = document.getElementById(id);
+          e.className = e.className + " " + c;
+          e.innerHTML = o
+            ? '<i class="fas fa-circle text-[8px] mr-1"></i> Open now · until 10 PM'
+            : '<i class="fas fa-circle text-[8px] mr-1"></i> Closed · opens 8 AM';
         });
+      }
+      function counters() {
+        document.querySelectorAll("[data-count]").forEach((el) => {
+          const end = +el.dataset.count;
+          let s = null;
+          const step = (t) => {
+            s = s || t;
+            const k = Math.min((t - s) / 1200, 1);
+            el.textContent = Math.floor(end * k).toLocaleString("en-IN");
+            k < 1 && requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      }
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              if (e.target.querySelector("[data-count]")) counters();
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.2 },
+      );
+      window.addEventListener("scroll", () =>
+        document
+          .getElementById("topbtn")
+          .classList.toggle("hidden", scrollY < 600),
+      );
+      window.addEventListener("DOMContentLoaded", () => {
+        save();
+        render();
+        initEstimator();
+        drawReview();
+        auto();
+        drawFaq();
+        openStatus();
+        document.querySelectorAll(".reveal").forEach((e) => io.observe(e));
+      });
     </script>
-</body>
+  </body>
 </html>
