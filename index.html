@@ -38,11 +38,20 @@
       };
     </script>
     <style>
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: clip;
+      }
       .drawer {
-        transition: transform 0.3s ease;
+        transition:
+          transform 0.3s ease,
+          visibility 0.3s;
       }
       .drawer.closed {
         transform: translateX(100%);
+        box-shadow: none;
+        visibility: hidden;
       }
       .reveal {
         opacity: 0;
@@ -889,13 +898,13 @@
         document.getElementById("grid").innerHTML = items
           .map(
             (p) => `
- <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden hover:shadow-xl transition flex flex-col group">
+ <div class="relative bg-white rounded-2xl border border-stone-200 overflow-hidden hover:shadow-xl transition flex flex-col group">
   <div class="relative h-60 bg-stone-100 overflow-hidden cursor-pointer" onclick="openProduct(${p.id})">
    <img loading="lazy" src="${imgUrl(p, 600)}" onerror="this.onerror=null;this.src='${fb(p.t)}'" alt="${p.t}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
    <span class="absolute top-3 left-3 bg-white/95 text-maroon-900 text-[11px] font-bold px-3 py-1 rounded-full">${p.c}</span>
    ${p.pop >= 9 ? '<span class="absolute bottom-3 left-3 bg-maroon-900/90 text-gold-300 text-[11px] font-bold px-3 py-1 rounded-full">Best seller</span>' : ""}
   </div>
-  <button onclick="toggleWish(${p.id})" aria-label="Save ${p.t}" class="heart ${wish.includes(p.id) ? "on" : ""} absolute mt-3 ml-[calc(100%-3.25rem)] w-9 h-9 rounded-full bg-white/95 shadow"><i class="${wish.includes(p.id) ? "fas" : "far"} fa-heart"></i></button>
+  <button onclick="toggleWish(${p.id})" aria-label="Save ${p.t}" class="heart ${wish.includes(p.id) ? "on" : ""} absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/95 shadow"><i class="${wish.includes(p.id) ? "fas" : "far"} fa-heart"></i></button>
   <div class="p-4 flex-1">
    <h3 class="font-serif font-bold text-stone-900">${p.t}</h3>
    <p class="text-xs text-stone-500 mt-1 line-clamp-2">${p.d}</p>
