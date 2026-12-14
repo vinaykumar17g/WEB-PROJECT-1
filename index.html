@@ -199,7 +199,7 @@
     >
       <div class="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?auto=format&fit=crop&w=1600&q=80"
+          src="images/WhatsApp%20Image%202026-12-14%20at%2012.22.52%20AM.jpeg"
           onerror="this.remove()"
           alt=""
           class="w-full h-full object-cover opacity-30"
@@ -344,6 +344,17 @@
         id="grid"
         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
       ></div>
+      <div id="more" class="hidden text-center mt-8">
+        <button
+          onclick="
+            state.shown += 24;
+            render();
+          "
+          class="px-8 py-3 rounded-xl border-2 border-maroon-800 text-maroon-800 hover:bg-maroon-800 hover:text-white font-bold transition"
+        >
+          Load more murtis <i class="fas fa-chevron-down ml-1 text-xs"></i>
+        </button>
+      </div>
       <div id="empty" class="hidden text-center py-16 text-stone-500">
         <i class="fas fa-search text-3xl mb-3 text-stone-300"></i>
         <p>No murti matches your search.</p>
@@ -704,127 +715,33 @@
 
     <script>
       const WA = "916367083146";
-      const IMG = {
-        a: "photo-1621847468516-1ed5d0df56fe",
-        b: "photo-1599030302555-3915a3f3a9d8",
-        c: "photo-1582510003544-4d00b7f74220",
-        d: "photo-1606293926075-69a00dbfde81",
-        e: "photo-1604608672516-f1b9b1d37076",
-        f: "photo-1567591414240-e9c1e59f3e06",
-        g: "photo-1545389336-cf090694435e",
+      // ======================= YOUR CATALOGUE =======================
+      // Put photos in the "images" folder named 1.jpg, 2.jpg ... 100.jpg
+      // (.jpeg, .png and .webp also work). Change TOTAL to your photo count.
+      // A photo that does not exist is hidden automatically.
+      const TOTAL = 100;
+      // Optional: name a murti by its photo number.
+      // number: [name, category, price for 2 ft in Rs, bestseller 1/0]
+      const NAMED = {
+        // 1: ["Ganpati Bappa Murti", "Devta Murtis", 18000, 1],
+        // 2: ["Saraswati Mata Murti", "Devi Murtis", 28000, 0],
+        // 3: ["Radha Krishna Yugal Murti", "Yugal & Parivar", 34000, 1],
       };
-      // base = approx price in ₹ for a 2 ft murti
-      const P = [
-        {
-          id: 1,
-          t: "Saraswati Mata Murti",
-          c: "Devi Murtis",
-          img: "a",
-          base: 28000,
-          pop: 9,
-          d: "Pure white Makrana marble Maa Saraswati with gold-painted veena and swan.",
-        },
-        {
-          id: 2,
-          t: "Sherawali Durga Maa Murti",
-          c: "Devi Murtis",
-          img: "b",
-          base: 36000,
-          pop: 8,
-          d: "Ashtabhuja Durga Maa on lion with traditional shringar.",
-        },
-        {
-          id: 3,
-          t: "Shiv Parivar Statue",
-          c: "Yugal & Parivar",
-          img: "c",
-          base: 42000,
-          pop: 9,
-          d: "Lord Shiva, Maa Parvati, Ganesha and Kartikeya in one fine-carved set.",
-        },
-        {
-          id: 4,
-          t: "Radha Krishna Yugal Murti",
-          c: "Yugal & Parivar",
-          img: "d",
-          base: 34000,
-          pop: 10,
-          d: "Hand-carved Radha Krishna with gold border work and Iskcon-style expression.",
-        },
-        {
-          id: 5,
-          t: "Ram Darbar Murti",
-          c: "Yugal & Parivar",
-          img: "e",
-          base: 55000,
-          pop: 8,
-          d: "Prabhu Shri Ram, Maa Sita, Laxman and Hanuman Ji on one base.",
-        },
-        {
-          id: 6,
-          t: "Ganpati Bappa Murti",
-          c: "Devta Murtis",
-          img: "f",
-          base: 18000,
-          pop: 10,
-          d: "Auspicious gold-painted Lord Ganesha for home mandir and sanctum.",
-        },
-        {
-          id: 7,
-          t: "Panchmukhi Hanuman Ji",
-          c: "Devta Murtis",
-          img: "c",
-          base: 26000,
-          pop: 7,
-          d: "Hand-carved Sankat Mochan Hanuman Ji with gada and tilak.",
-        },
-        {
-          id: 8,
-          t: "Maa Laxmi Narayan Murti",
-          c: "Devi Murtis",
-          img: "a",
-          base: 38000,
-          pop: 7,
-          d: "Standing Goddess Mahalaxmi with Lord Vishnu in pure white marble.",
-        },
-        {
-          id: 9,
-          t: "Khatu Shyam Baba Murti",
-          c: "Devta Murtis",
-          img: "e",
-          base: 24000,
-          pop: 9,
-          d: "Seated Khatu Shyam Baba with detailed crown and gold work.",
-        },
-        {
-          id: 10,
-          t: "Shirdi Sai Baba Murti",
-          c: "Devta Murtis",
-          img: "g",
-          base: 22000,
-          pop: 9,
-          d: "Serene Sai Baba on throne, finely finished in white marble.",
-        },
-        {
-          id: 11,
-          t: "Vittala Rukmani Murti",
-          c: "Yugal & Parivar",
-          img: "c",
-          base: 40000,
-          pop: 6,
-          d: "Vittala and Rukmani Mata standing pair in Makrana marble.",
-        },
-        {
-          id: 12,
-          t: "Maa Kali Murti",
-          c: "Devi Murtis",
-          img: "b",
-          base: 32000,
-          pop: 6,
-          d: "Powerful Mahakali with intricate details and gold shringar.",
-        },
-      ];
-      const CATS = ["All", "Devta Murtis", "Devi Murtis", "Yugal & Parivar"];
+      const DEFAULT_PRICE = 25000;
+      const P = Array.from({ length: TOTAL }, (_, i) => {
+        const n = i + 1,
+          x = NAMED[n] || [];
+        return {
+          id: n,
+          img: n,
+          t: x[0] || `Marble Murti No. ${n}`,
+          c: x[1] || "Marble Murtis",
+          base: x[2] || DEFAULT_PRICE,
+          pop: x[3] ? 10 : 5,
+          d: `Hand-carved pure Makrana marble murti (design no. ${n}), finished by our Rajasthan artisans. Sizes from 1 ft to 7 ft.`,
+        };
+      });
+      const CATS = ["All", ...new Set(P.map((p) => p.c))];
       const SIZES = [1, 1.5, 2, 3, 4, 5, 7];
       const sizeMult = (h) => Math.pow(h / 2, 1.6);
       const FIN = {
@@ -835,10 +752,7 @@
       const inr = (n) =>
         "₹" + (Math.round(n / 100) * 100).toLocaleString("en-IN");
       const price = (p, h, f = 1) => p.base * sizeMult(h) * f;
-      const imgUrl = (p, w) =>
-        `https://images.unsplash.com/${IMG[p.img]}?auto=format&fit=crop&w=${w}&q=80`;
-      const fb = (t) =>
-        `https://placehold.co/600x600/6b1414/fde047?text=${encodeURIComponent(t)}`;
+      const imgUrl = (p) => `images/${p.img}.jpg`;
       const store = {
         get(k, d) {
           try {
@@ -890,17 +804,27 @@
           az: (a, b) => a.t.localeCompare(b.t),
         }[state.sort];
         items.sort(s);
+        const key = state.cat + "|" + state.q + "|" + state.sort;
+        if (key !== state.key) {
+          state.key = key;
+          state.shown = 24;
+        }
+        const total = items.length;
+        items = items.slice(0, state.shown);
         document.getElementById("result-count").textContent =
-          `${items.length} murti${items.length === 1 ? "" : "s"} shown`;
+          `Showing ${items.length} of ${total} murtis`;
+        document
+          .getElementById("more")
+          .classList.toggle("hidden", items.length >= total);
         document
           .getElementById("empty")
           .classList.toggle("hidden", items.length > 0);
         document.getElementById("grid").innerHTML = items
           .map(
             (p) => `
- <div class="relative bg-white rounded-2xl border border-stone-200 overflow-hidden hover:shadow-xl transition flex flex-col group">
+ <div data-card="1" class="relative bg-white rounded-2xl border border-stone-200 overflow-hidden hover:shadow-xl transition flex flex-col group">
   <div class="relative h-60 bg-stone-100 overflow-hidden cursor-pointer" onclick="openProduct(${p.id})">
-   <img loading="lazy" src="${imgUrl(p, 600)}" onerror="this.onerror=null;this.src='${fb(p.t)}'" alt="${p.t}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+   <img loading="lazy" src="${imgUrl(p)}" alt="${p.t}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
    <span class="absolute top-3 left-3 bg-white/95 text-maroon-900 text-[11px] font-bold px-3 py-1 rounded-full">${p.c}</span>
    ${p.pop >= 9 ? '<span class="absolute bottom-3 left-3 bg-maroon-900/90 text-gold-300 text-[11px] font-bold px-3 py-1 rounded-full">Best seller</span>' : ""}
   </div>
@@ -925,11 +849,7 @@
         pm.h = 2;
         const p = P.find((x) => x.id === id);
         const im = document.getElementById("pm-img");
-        im.onerror = () => {
-          im.onerror = null;
-          im.src = fb(p.t);
-        };
-        im.src = imgUrl(p, 800);
+        im.src = imgUrl(p);
         im.alt = p.t;
         pm_set("pm-cat", p.c);
         pm_set("pm-title", p.t);
@@ -1053,7 +973,7 @@
         f.innerHTML = `<div class="flex justify-between text-sm"><span>Estimated total</span><b class="font-serif text-lg text-maroon-800">${inr(total)}</b></div><p class="text-xs text-stone-500">Estimate only. Final price confirmed after we see your choices.</p><button onclick="openInquiry('Enquiry for ${cart.length} item(s)',true)" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl"><i class="fab fa-whatsapp mr-1"></i> Get quote on WhatsApp</button><button onclick="cart=[];save();drawDrawer()" class="w-full text-xs text-stone-500 underline">Clear list</button>`;
       }
       function row(p, actions, sub) {
-        return `<div class="flex gap-3 items-center border border-stone-200 rounded-xl p-2"><img src="${imgUrl(p, 200)}" onerror="this.onerror=null;this.src='${fb("Murti")}'" alt="" class="w-16 h-16 rounded-lg object-cover bg-stone-100"><div class="flex-1 min-w-0"><p class="font-semibold text-sm truncate">${p.t}</p><p class="text-xs text-stone-500">${sub}</p><div class="mt-1 flex items-center">${actions}</div></div></div>`;
+        return `<div class="flex gap-3 items-center border border-stone-200 rounded-xl p-2"><img src="${imgUrl(p)}" alt="" class="w-16 h-16 rounded-lg object-cover bg-stone-100"><div class="flex-1 min-w-0"><p class="font-semibold text-sm truncate">${p.t}</p><p class="text-xs text-stone-500">${sub}</p><div class="mt-1 flex items-center">${actions}</div></div></div>`;
       }
 
       // ---------- Inquiry (real WhatsApp link) ----------
@@ -1275,6 +1195,35 @@
         openStatus();
         document.querySelectorAll(".reveal").forEach((e) => io.observe(e));
       });
+    </script>
+    <script>
+      // Tries .jpg, .jpeg, .png, .webp; hides a card whose photo is missing
+      document.addEventListener(
+        "error",
+        (e) => {
+          const im = e.target;
+          if (im.tagName !== "IMG") return;
+          const m = (im.getAttribute("src") || "").match(
+            /^images\/(\d+)\.(\w+)$/,
+          );
+          if (!m) return;
+          const ext = ["jpg", "jpeg", "png", "webp"],
+            i = ext.indexOf(m[2].toLowerCase());
+          if (i > -1 && i < ext.length - 1) {
+            im.src = `images/${m[1]}.${ext[i + 1]}`;
+            return;
+          }
+          const card = im.closest("[data-card]");
+          if (card) card.remove();
+          else
+            im.src =
+              "data:image/svg+xml;utf8," +
+              encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#6b1414"/></svg>',
+              );
+        },
+        true,
+      );
     </script>
   </body>
 </html>
